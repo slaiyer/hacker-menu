@@ -233,7 +233,6 @@ struct PostInfo: View {
             )
             .buttonStyle(.borderless)
             .focusable(false)
-            .padding(.leading)
             .onHover { hovering in isHover = hovering}
 
             Spacer()
@@ -251,7 +250,6 @@ struct PostInfo: View {
             .onHover { hovering in isHover = hovering}
         }
         .fontWeight(.thin)
-        .padding(.leading)
         .underline(isHover)
         .shadow(color: .accent, radius: isHover ? 5 : 0)
         .animation(.default, value: isHover)
