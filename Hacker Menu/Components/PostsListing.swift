@@ -61,7 +61,7 @@ struct PostRow: View {
                     .blur(radius: isHoverRow ? 0 : 0.5)
 
                 VStack(alignment: .leading) {
-                    let title = post.title ?? "􀉣"
+                    let title = post.title ?? "⸻"
 
                     if let extURL {
                         ExternalLink(title: title, link: extURL, openConfig: openConfig)
@@ -96,37 +96,31 @@ struct PostRow: View {
                     if let title = post.title {
                         Text(title)
                             .fontDesign(.serif)
+
+                        Divider()
                     }
-
-                    if let extURL {
-                        Spacer()
-
-                        Text(
-                            extURL.standardized.absoluteString
-                                .trimmingPrefix(urlPrefixRegex)
-                                .trimmingCharacters(in: slash)
-                        )
-                            .font(.subheadline)
-                    }
-
-                    Divider()
 
                     HStack {
                         Text(post.type)
 
                         Divider()
 
-                        Text(verbatim: String(post.id))
-                            .fontDesign(.monospaced)
+                        Text("\(postTime)")
                     }
                     .font(.footnote.smallCaps())
                     .foregroundStyle(.secondary)
 
-                    Divider()
+                    if let extURL {
+                        Divider()
 
-                    Text("\(postTime)")
-                        .font(.footnote.smallCaps())
-                        .foregroundStyle(.secondary)
+                        Text(
+                            extURL.standardized.absoluteString
+                                .trimmingPrefix(urlPrefixRegex)
+                                .trimmingCharacters(in: slash)
+                        )
+                            .fontDesign(.monospaced)
+                            .font(.subheadline)
+                    }
                 }
                 .frame(maxWidth: 350, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -195,7 +189,7 @@ struct TwinLink: View {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
             }
         } label: {
-            Text("􀉣")
+            Text("􂪏")
                 .font(.footnote)
                 .shadow(color: .accent, radius: isHovering ? 5 : 0)
                 .frame(maxHeight: .infinity)
@@ -265,7 +259,7 @@ struct PostInfo: View {
 
     private func abbreviateNumber(_ number: Int?) -> String {
         guard let number = number else {
-            return "—"
+            return "⸻"
         }
 
         return number.formatted(.number.notation(.compactName))

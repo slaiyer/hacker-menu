@@ -12,14 +12,14 @@ struct ExternalLink: View {
             Button(
                 action: { NSWorkspace.shared.open(link, configuration: openConfig) },
                 label: {
-                    Text(title)
+                    Text(isHover ? "􀉣 " + title : title)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
             )
             .buttonStyle(.borderless)
             .focusable(false)
-            .onHover { hovering in isHover = hovering}
+            .onHover { hovering in isHover = hovering }
             .fontWeight(.light)
             .underline(isHover)
             .shadow(color: .accent, radius: isHover ? 5 : 0)
