@@ -175,9 +175,9 @@ struct TwinLink: View {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
             }
         } label: {
-            Text("􂪏")
+            Text("􂪕")
                 .font(.footnote)
-                .shadow(color: .accent, radius: isHovering ? 5 : 0)
+                .shadow(color: isHovering ? .accent.mix(with: .primary,by: 0.5) : .accent, radius: isHovering ? 5 : 0)
                 .frame(maxHeight: .infinity)
         }
         .buttonStyle(.glass)
