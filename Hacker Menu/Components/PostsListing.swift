@@ -59,6 +59,7 @@ struct PostRow: View {
                 TwinLink(extURL: extURL, hnURL: hnURL, openConfig: openConfig)
                     .padding(.leading, 2)
                     .blur(radius: isHoverRow ? 0 : 0.5)
+                    .shadow(color: isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .clear, radius: isHoverRow ? 1 : 0)
 
                 VStack(alignment: .leading) {
                     let title = post.title ?? "⸻"
