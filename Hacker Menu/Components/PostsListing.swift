@@ -144,32 +144,17 @@ struct PostRow: View {
             minimumDuration: 0.3,
             perform: { showTipRow = true },
         )
-        .focusable()
-        .onKeyPress(.space, phases: .all) { keyPress in
-            if !isHoverRow {
-                return .handled
+        .onTapGesture(count: 2) {
+            if let extURL {
+                NSWorkspace.shared.open(extURL, configuration: openConfig)
             }
-
-            if keyPress.phase == .up {
-                showTipRow.toggle()
-            }
-
-            return .handled
         }
-        .onKeyPress(.return, phases: .all) { keyPress in
-            if !isHoverRow {
-                return .handled
+        .onTapGesture(count: 3) {
+            if let extURL {
+                NSWorkspace.shared.open(extURL, configuration: openConfig)
             }
 
-            if keyPress.phase == .up {
-                if let extURL {
-                    NSWorkspace.shared.open(extURL, configuration: openConfig)
-                }
-
-                NSWorkspace.shared.open(hnURL, configuration: openConfig)
-            }
-
-            return .handled
+            NSWorkspace.shared.open(hnURL, configuration: openConfig)
         }
     }
 }
