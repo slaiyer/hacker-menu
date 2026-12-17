@@ -4,6 +4,7 @@ struct ExternalLink: View {
     let title: String
     let link: URL
     let openConfig: NSWorkspace.OpenConfiguration
+    @Binding var isActive: Bool
 
     @State private var isHover: Bool = false
 
@@ -21,9 +22,9 @@ struct ExternalLink: View {
             .focusable(false)
             .onHover { hovering in isHover = hovering }
             .fontWeight(.light)
-            .underline(isHover)
-            .shadow(color: .accent, radius: isHover ? 5 : 0)
-            .animation(.default, value: isHover)
+            .underline(isHover || isActive)
+            .shadow(color: .accent, radius: isHover || isActive ? 5 : 0)
+            .animation(.default, value: isHover || isActive)
 
             Spacer()
         }

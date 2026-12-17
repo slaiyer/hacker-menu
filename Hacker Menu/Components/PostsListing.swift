@@ -49,6 +49,8 @@ struct PostRow: View {
     @State private var isHoverRow: Bool = false
     @State private var showTipRow: Bool = false
     @State private var isHoverExtLink: Bool = false
+    @State private var isActiveExternalLink: Bool = false
+    @State private var isActiveHnLink: Bool = false
 
     var body: some View {
         let extURL: URL? = if let url = post.url, let extURL = URL(string: url) { extURL } else { nil }
@@ -65,11 +67,16 @@ struct PostRow: View {
                     let title = post.title ?? "⸻"
 
                     if let extURL {
-                        ExternalLink(title: title, link: extURL, openConfig: openConfig)
-                            .foregroundStyle(.primary)
-                            .opacity(isHoverRow ? 1.0 : 0.75)
-                            .onHover { hovering in isHoverExtLink = hovering }
-                            .animation(.default, value: isHoverExtLink)
+                        ExternalLink(
+                            title: title,
+                            link: extURL,
+                            openConfig: openConfig,
+                            isActive: $isActiveExternalLink,
+                        )
+                        .foregroundStyle(.primary)
+                        .opacity(isHoverRow ? 1.0 : 0.75)
+                        .onHover { hovering in isHoverExtLink = hovering }
+                        .animation(.default, value: isHoverExtLink)
                     } else {
                         Text(title)
                             .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
@@ -82,6 +89,7 @@ struct PostRow: View {
                         hnURL: hnURL,
                         timestamp: timestamp,
                         openConfig: openConfig,
+                        isActive: $isActiveHnLink,
                     )
                     .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
                     .opacity(isHoverRow ? 1.0 : 0.5)
@@ -139,6 +147,8 @@ struct PostRow: View {
 
             if !hovering {
                 showTipRow = false
+                isActiveExternalLink = false
+                isActiveHnLink = false
             }
         }
         .onLongPressGesture(
@@ -148,14 +158,21 @@ struct PostRow: View {
         .onTapGesture(count: 2) {
             if let extURL {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
+
+                isActiveExternalLink = true
+                isActiveHnLink = false
             }
         }
         .onTapGesture(count: 3) {
             if let extURL {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
+
+                isActiveExternalLink = true
             }
 
             NSWorkspace.shared.open(hnURL, configuration: openConfig)
+
+            isActiveHnLink = true
         }
     }
 }
@@ -196,6 +213,7 @@ struct PostInfo: View {
     let hnURL: URL
     let timestamp: String
     let openConfig: NSWorkspace.OpenConfiguration
+    @Binding var isActive: Bool
 
     @State private var isHover: Bool = false
 
@@ -236,9 +254,9 @@ struct PostInfo: View {
             .onHover { hovering in isHover = hovering}
         }
         .fontWeight(.thin)
-        .underline(isHover)
-        .shadow(color: .accent, radius: isHover ? 5 : 0)
-        .animation(.default, value: isHover)
+        .underline(isHover || isActive)
+        .shadow(color: .accent, radius: isHover || isActive ? 5 : 0)
+        .animation(.default, value: isHover || isActive)
     }
 
     private func abbreviateNumber(_ number: Int?) -> String {
