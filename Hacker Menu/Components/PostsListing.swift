@@ -89,7 +89,7 @@ struct PostRow: View {
                         isActive: $isActiveHnLink,
                     )
                     .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
-                    .opacity(isHoverRow ? 1.0 : 0.5)
+                    .opacity(isHoverRow ? 1.0 : 0.75)
                 }
                 .onHover { hovering in
                     if !hovering {
@@ -258,7 +258,7 @@ struct PostInfo: View {
         }
         .fontWeight(.thin)
         .underline(isHover || isActive)
-        .shadow(color: .accent, radius: isHover || isActive ? 5 : 0)
+        .shadow(color: isHover || isActive ? .accent : .clear, radius: isHover || isActive ? 5 : 0)
         .animation(.default, value: isHover || isActive)
     }
 
