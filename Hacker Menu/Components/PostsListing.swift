@@ -101,7 +101,9 @@ struct PostRow: View {
                 VStack(alignment: .leading) {
                     if let title = post.title {
                         Text(title)
+                            .font(.headline)
                             .fontDesign(.serif)
+                            .shadow(color: .primary, radius: 0)
 
                         Divider()
                     }
@@ -114,7 +116,6 @@ struct PostRow: View {
                         Text("\(postTime)")
                     }
                     .font(.footnote.smallCaps())
-                    .foregroundStyle(.secondary)
 
                     if let extURL {
                         Divider()
@@ -126,12 +127,12 @@ struct PostRow: View {
                         )
                             .fontDesign(.monospaced)
                             .font(.subheadline)
+                            .shadow(color: .accent, radius: 0)
                     }
                 }
                 .frame(maxWidth: 350, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
                 .fontWidth(.standard)
-                .shadow(color: .accent, radius: 0)
                 .padding()
             }
 
