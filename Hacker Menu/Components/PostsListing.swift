@@ -119,11 +119,7 @@ struct PostRow: View {
                     if let extURL {
                         Divider()
 
-                        Text(
-                            extURL.standardized.absoluteString
-                                .trimmingPrefix(urlPrefixRegex)
-                                .trimmingCharacters(in: slash)
-                        )
+                        Text("􀉣 " + extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
                             .fontDesign(.monospaced)
                             .font(.subheadline)
                             .shadow(color: .accent, radius: 0)

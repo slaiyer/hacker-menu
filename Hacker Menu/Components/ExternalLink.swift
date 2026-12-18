@@ -13,7 +13,7 @@ struct ExternalLink: View {
             Button(
                 action: { NSWorkspace.shared.open(link, configuration: openConfig) },
                 label: {
-                    Text(isHover ? "􀉣 " + title : title)
+                    Text(title)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
