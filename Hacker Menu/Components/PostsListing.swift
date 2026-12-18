@@ -161,6 +161,11 @@ struct PostRow: View {
 
                 isActiveExternalLink = true
                 isActiveHnLink = false
+            } else {
+                NSWorkspace.shared.open(hnURL, configuration: openConfig)
+
+                isActiveExternalLink = false
+                isActiveHnLink = true
             }
         }
         .onTapGesture(count: 3) {
