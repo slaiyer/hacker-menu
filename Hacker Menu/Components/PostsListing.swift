@@ -2,7 +2,6 @@ import SwiftUI
 
 struct PostsListing: View {
     let posts: [StoryFetchResponse]
-    @FocusState.Binding var focus: Int?
 
     private static let openConfig = {
         let conf = NSWorkspace.OpenConfiguration()
@@ -30,10 +29,8 @@ struct PostsListing: View {
             .onHover { hovering in
                 if hovering {
                     NSApp.activate()
-                    focus = post.id
                 }
             }
-            .focused($focus, equals: post.id)
         }
     }
 }

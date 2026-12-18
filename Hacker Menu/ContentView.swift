@@ -24,7 +24,6 @@ struct HackerMenu: App {
     @State private var filteredPosts: [StoryFetchResponse] = []
     @State private var filterTask: Task<Void, Never>? = nil
     @State private var isFilterMode: Bool = false
-    @FocusState var focus: Int?
 
     var body: some Scene {
         MenuBarExtra {
@@ -110,11 +109,8 @@ struct HackerMenu: App {
                     TextField("􀜓 Filter", text: $textObserver.searchText)
                         .fontWidth(.standard)
                         .fontWeight(.regular)
-                        .focused($focus, equals: -1)
-                        .onHover { hovering in if hovering { focus = -1 } }
                         .onSubmit {
                             runFilter(textObserver.searchText)
-                            focus = nil
                         }
                         .autocorrectionDisabled()
                         .padding(.horizontal, 45)
@@ -140,7 +136,6 @@ struct HackerMenu: App {
 
                                 PostsListing(
                                     posts: filteredPosts,
-                                    focus: $focus,
                                 )
                                 .animation(.default, value: filteredPosts)
 
@@ -208,7 +203,6 @@ struct HackerMenu: App {
         .frame(minWidth: 500, minHeight: 400)
         .allowsWindowActivationEvents()
         .allowsTightening(true)
-        .focusEffectDisabled()
         .alert(
             "Permission required",
             isPresented: $requestPermissionOpenLogin,
@@ -388,14 +382,12 @@ struct HackerMenu: App {
     private func startFilterMode() {
         NSApp.activate()
         isFilterMode = true
-        focus = -1
     }
 
     private func endFilterMode() {
         runFilter()
         textObserver.searchText.removeAll(keepingCapacity: true)
         textObserver.debouncedText.removeAll(keepingCapacity: true)
-        focus = nil
         isFilterMode = false
     }
 
