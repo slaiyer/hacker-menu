@@ -264,7 +264,7 @@ struct PostInfo: View {
 
     private func abbreviateNumber(_ number: Int?) -> String {
         guard let number = number else {
-            return "⸻"
+            return "—"
         }
 
         return number.formatted(.number.notation(.compactName))
