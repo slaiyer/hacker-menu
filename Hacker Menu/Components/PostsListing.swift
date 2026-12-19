@@ -68,17 +68,17 @@ struct PostRow: View {
                             title: title,
                             link: extURL,
                             openConfig: openConfig,
+                            isHighlighted: $isHoverRow,
                             isActive: $isActiveExternalLink,
                         )
                         .foregroundStyle(.primary)
                         .opacity(isHoverRow ? 1.0 : 0.75)
-                        .onHover { hovering in isHoverExtLink = hovering }
-                        .animation(.default, value: isHoverExtLink)
                     } else {
                         Text(title)
                             .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
                             .lineLimit(1)
                             .truncationMode(.middle)
+                            .shadow(color: .accent, radius: isHoverRow ? 5 : 0)
                     }
 
                     PostInfo(
@@ -119,7 +119,8 @@ struct PostRow: View {
                     if let extURL {
                         Divider()
 
-                        Text("􀉣 " + extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
+                        let split = partition(extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
+                        Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
                             .fontDesign(.monospaced)
                             .font(.subheadline)
                             .shadow(color: .accent, radius: 0)
@@ -264,4 +265,20 @@ struct PostInfo: View {
 
         return number.formatted(.number.notation(.compactName))
     }
+}
+
+func partition(
+    _ string: String,
+    by separator: String = "/",
+) -> (domain: Substring, path: Substring) {
+    precondition(!separator.isEmpty)
+
+    guard let range = string.firstRange(of: separator) else {
+        return (string[...], "")
+    }
+
+    return (
+        string[..<range.lowerBound],
+        string[range.upperBound...]
+    )
 }
