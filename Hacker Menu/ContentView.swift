@@ -147,8 +147,6 @@ struct HackerMenu: App {
                                     proxy.scrollTo(topID)
                                 }
                             }
-                            .padding(.top, 2)
-                            .padding(.trailing, 15)
 
                             ZStack {
                                 HStack {

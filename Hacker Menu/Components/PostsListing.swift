@@ -26,11 +26,6 @@ struct PostsListing: View {
                 urlPrefixRegex: PostsListing.urlPrefixRegex,
                 slash: PostsListing.slash,
             )
-            .onHover { hovering in
-                if hovering {
-                    NSApp.activate()
-                }
-            }
         }
     }
 }
@@ -53,87 +48,39 @@ struct PostRow: View {
         let extURL: URL? = if let url = post.url, let extURL = URL(string: url) { extURL } else { nil }
         let hnURL = URL(string: "https://news.ycombinator.com/item?id=\(post.id)")!
 
-        VStack {
-            HStack {
-                TwinLink(extURL: extURL, hnURL: hnURL, openConfig: openConfig)
-                    .padding(.leading, 2)
-                    .blur(radius: isHoverRow ? 0 : 0.5)
-                    .shadow(color: isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .clear, radius: isHoverRow ? 1 : 0)
+        VStack(alignment: .leading) {
+            let title = post.title ?? "⸻"
 
-                VStack(alignment: .leading) {
-                    let title = post.title ?? "⸻"
-
-                    if let extURL {
-                        ExternalLink(
-                            title: title,
-                            link: extURL,
-                            openConfig: openConfig,
-                            isHighlighted: $isHoverRow,
-                            isActive: $isActiveExternalLink,
-                        )
-                        .foregroundStyle(.primary)
-                        .opacity(isHoverRow ? 1.0 : 0.75)
-                    } else {
-                        Text(title)
-                            .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                            .shadow(color: .accent, radius: isHoverRow ? 5 : 0)
-                    }
-
-                    PostInfo(
-                        post: post,
-                        hnURL: hnURL,
-                        timestamp: timestamp,
-                        openConfig: openConfig,
-                        isActive: $isActiveHnLink,
-                    )
-                    .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
-                }
-                .onHover { hovering in
-                    if !hovering {
-                        showTipRow = false
-                    }
-                }
+            if let extURL {
+                ExternalLink(
+                    title: title,
+                    link: extURL,
+                    openConfig: openConfig,
+                    isHighlighted: $isHoverRow,
+                    isActive: $isActiveExternalLink,
+                )
+                .foregroundStyle(.primary)
+                .opacity(isHoverRow ? 1.0 : 0.75)
+            } else {
+                Text(title)
+                    .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .shadow(color: .accent, radius: isHoverRow ? 5 : 0)
             }
-            .popover(isPresented: $showTipRow, arrowEdge: .leading) {
-                VStack(alignment: .leading) {
-                    if let title = post.title {
-                        Text(title)
-                            .font(.headline)
-                            .fontDesign(.serif)
-                            .shadow(color: .primary, radius: 0)
 
-                        Divider()
-                    }
-
-                    HStack {
-                        Text(post.type)
-
-                        Divider()
-
-                        Text("\(postTime)")
-                    }
-                    .font(.footnote.smallCaps())
-
-                    if let extURL {
-                        Divider()
-
-                        let split = partition(extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
-                        Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
-                            .fontDesign(.monospaced)
-                            .font(.subheadline)
-                            .shadow(color: .accent, radius: 0)
-                    }
-                }
-                .frame(maxWidth: 350, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .fontWidth(.standard)
-                .padding()
-            }
+            PostInfo(
+                post: post,
+                hnURL: hnURL,
+                timestamp: timestamp,
+                openConfig: openConfig,
+                isActive: $isActiveHnLink,
+            )
+            .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
 
             Spacer()
         }
+        .padding(.horizontal)
         .contentShape(.rect)
         .animation(.default, value: isHoverRow)
         .onHover { hovering in
@@ -173,37 +120,41 @@ struct PostRow: View {
 
             isActiveHnLink = true
         }
-    }
-}
+        .popover(isPresented: $showTipRow, arrowEdge: .leading) {
+            VStack(alignment: .leading) {
+                if let title = post.title {
+                    Text(title)
+                        .font(.headline)
+                        .fontDesign(.serif)
+                        .shadow(color: .primary, radius: 0)
 
-struct TwinLink: View {
-    let extURL: URL?
-    let hnURL: URL
-    let openConfig: NSWorkspace.OpenConfiguration
+                    Divider()
+                }
 
-    @State private var isHovering: Bool = false
+                HStack {
+                    Text(post.type)
 
-    var body: some View {
-        Button {
-            NSWorkspace.shared.open(hnURL, configuration: openConfig)
+                    Divider()
 
-            if let extURL {
-                NSWorkspace.shared.open(extURL, configuration: openConfig)
+                    Text("\(postTime)")
+                }
+                .font(.footnote.smallCaps())
+
+                if let extURL {
+                    Divider()
+
+                    let split = partition(extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
+                    Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
+                        .fontDesign(.monospaced)
+                        .font(.subheadline)
+                        .shadow(color: .accent, radius: 0)
+                }
             }
-        } label: {
-            Text("􂪕")
-                .font(.footnote)
-                .shadow(color: isHovering ? .accent.mix(with: .primary,by: 0.5) : .accent, radius: isHovering ? 5 : 0)
-                .frame(maxHeight: .infinity)
+            .frame(maxWidth: 350, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .fontWidth(.standard)
+            .padding()
         }
-        .buttonStyle(.glass)
-        .focusable(false)
-        .onHover { hovering in isHovering = hovering }
-        .foregroundStyle(isHovering ? .accent.mix(with: .primary, by: 0.5) : .secondary.opacity(0.5))
-        .contentShape(.circle)
-        .clipShape(.circle)
-        .clipped(antialiased: true)
-        .animation(.default, value: isHovering)
     }
 }
 
@@ -234,6 +185,7 @@ struct PostInfo: View {
                     }
                 }
             )
+            .padding(.leading)
             .buttonStyle(.borderless)
             .focusable(false)
             .onHover { hovering in isHover = hovering}
