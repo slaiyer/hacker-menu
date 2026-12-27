@@ -9,9 +9,6 @@ struct PostsListing: View {
         return conf
     }()
 
-    private static let urlPrefixRegex = /https?:\/\/(?:www\.)?/
-    private static let slash = CharacterSet(charactersIn: "/")
-
     private static let dateTimeFormatter = RelativeDateTimeFormatter()
 
     var body: some View {
@@ -23,8 +20,6 @@ struct PostsListing: View {
                 postTime: postTime,
                 timestamp: PostsListing.dateTimeFormatter.localizedString(for: postTime, relativeTo: .now),
                 openConfig: PostsListing.openConfig,
-                urlPrefixRegex: PostsListing.urlPrefixRegex,
-                slash: PostsListing.slash,
             )
         }
     }
@@ -35,8 +30,6 @@ struct PostRow: View {
     let postTime: Date
     let timestamp: String
     let openConfig: NSWorkspace.OpenConfiguration
-    let urlPrefixRegex: Regex<Substring>
-    let slash: CharacterSet
 
     @State private var isHoverRow: Bool = false
     @State private var showTipRow: Bool = false
@@ -143,7 +136,13 @@ struct PostRow: View {
                 if let extURL {
                     Divider()
 
-                    let split = partition(extURL.standardized.absoluteString.trimmingPrefix(urlPrefixRegex).trimmingCharacters(in: slash))
+                    let split = partition(
+                        extURL
+                            .standardized
+                            .absoluteString
+                            .trimmingPrefix(/https?:\/\/(?:www\.)?/)
+                            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+                    )
                     Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
                         .fontDesign(.monospaced)
                         .font(.subheadline)
@@ -231,6 +230,6 @@ func partition(
 
     return (
         string[..<range.lowerBound],
-        string[range.upperBound...]
+        string[range.upperBound...],
     )
 }

@@ -113,7 +113,7 @@ struct HackerMenu: App {
                             runFilter(textObserver.searchText)
                         }
                         .autocorrectionDisabled()
-                        .padding(.horizontal, 45)
+                        .padding(.horizontal)
                 } else {
                     Actions(
                         reload: reload,

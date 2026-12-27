@@ -9,7 +9,25 @@ struct Actions: View {
     @State private var isHoverRow: Bool = false
 
     var body: some View {
-        ZStack {
+        HStack {
+            Button(action: reload, label: {
+                Image(systemName: "arrow.trianglehead.clockwise")
+                    .symbolEffect(
+                        .rotate,
+                        options: .repeat(.continuous),
+                        isActive: isFetching,
+                    )
+            })
+            .keyboardShortcut("r", modifiers: [])
+            .help("􀂶 Reload")
+            .buttonStyle(.borderless)
+            .focusable(false)
+            .disabled(isFetching)
+            .opacity(isHoverRow || isFetching ? 1 : 0)
+            .animation(.default, value: isFetching)
+
+            Spacer()
+
             Toggle(isHoverRow ? "ℏ" : "·", isOn: $showHeadline)
                 .fontWeight(.thin)
                 .keyboardShortcut("h", modifiers: [])
@@ -25,50 +43,32 @@ struct Actions: View {
                 .blur(radius: isHoverRow ? 0 : showHeadline ? 0.5 : 2)
                 .animation(.default, value: showHeadline)
 
-            HStack {
-                Button(action: reload, label: {
-                    Image(systemName: "arrow.trianglehead.clockwise")
-                        .symbolEffect(
-                            .rotate,
-                            options: .repeat(.continuous),
-                            isActive: isFetching,
-                        )
-                })
-                .keyboardShortcut("r", modifiers: [])
-                .help("􀂶 Reload")
-                .buttonStyle(.borderless)
-                .focusable(false)
-                .disabled(isFetching)
-                .opacity(isHoverRow || isFetching ? 1 : 0)
-                .animation(.default, value: isFetching)
+            Spacer()
 
-                Spacer()
-
-                Menu {
-                    ForEach(SortKey.allCases) { key in
-                        Button {
-                            sortKey = key
-                        } label: {
-                            Label(key.label, systemImage: sortKey == key ? "checkmark" : "")
-                        }
-                        .tint(.accent.mix(with: .primary, by: 0.5))
-                        // TODO: maintain sync with ContentView commands; this is here only for the Menu symbols in the UI
-                        .keyboardShortcut(KeyEquivalent(key.cut), modifiers: [])
+            Menu {
+                ForEach(SortKey.allCases) { key in
+                    Button {
+                        sortKey = key
+                    } label: {
+                        Label(key.label, systemImage: sortKey == key ? "checkmark" : "")
                     }
-                } label: {
-                    Image(systemName: "arrow.up.and.down.text.horizontal")
+                    .tint(.accent.mix(with: .primary, by: 0.5))
+                    // TODO: maintain sync with ContentView commands; this is here only for the Menu symbols in the UI
+                    .keyboardShortcut(KeyEquivalent(key.cut), modifiers: [])
                 }
-                .help("􀃊–􀃒 Sort")
-                .menuStyle(.borderlessButton)
-                .buttonStyle(.borderless)
-                .menuIndicator(.hidden)
-                .focusable(false)
-                .opacity(isHoverRow || sortKey != .original ? 1 : 0)
-                .animation(.default, value: sortKey)
+            } label: {
+                Image(systemName: "arrow.up.and.down.text.horizontal")
             }
-            .padding(.leading)
-            .padding(.trailing, 12)
+            .help("􀃊–􀃒 Sort")
+            .menuStyle(.borderlessButton)
+            .buttonStyle(.borderless)
+            .menuIndicator(.hidden)
+            .focusable(false)
+            .opacity(isHoverRow || sortKey != .original ? 1 : 0)
+            .animation(.default, value: sortKey)
         }
+        .padding(.leading)
+        .padding(.trailing, 12)
         .controlSize(.small)
         .tint(.accent.mix(with: .primary, by: 0.5))
         .onHover { hovering in isHoverRow = hovering }
