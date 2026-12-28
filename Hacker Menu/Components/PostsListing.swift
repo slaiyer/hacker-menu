@@ -22,7 +22,9 @@ struct PostsListing: View {
                 openConfig: PostsListing.openConfig,
             )
 
-            Spacer()
+            Divider()
+                .padding(.vertical, 4)
+                .padding(.horizontal)
         }
     }
 }

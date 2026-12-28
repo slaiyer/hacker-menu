@@ -105,25 +105,29 @@ struct HackerMenu: App {
                 }
                 .hidden()
 
-                if isFilterMode {
-                    TextField("􀜓 Filter", text: $textObserver.searchText)
-                        .fontWidth(.standard)
-                        .fontWeight(.regular)
-                        .onSubmit {
-                            runFilter(textObserver.searchText)
-                        }
-                        .autocorrectionDisabled()
-                        .padding(.horizontal)
-                } else {
-                    Actions(
-                        reload: reload,
-                        isFetching: $isFetching,
-                        showHeadline: $showHeadline,
-                        sortKey: $sortKey,
-                    )
+                Group {
+                    if isFilterMode {
+                        TextField("􀜓 Filter", text: $textObserver.searchText)
+                            .padding(.horizontal)
+                            .fontWidth(.standard)
+                            .fontWeight(.regular)
+                            .onSubmit {
+                                runFilter(textObserver.searchText)
+                            }
+                            .autocorrectionDisabled()
+                    } else {
+                        Actions(
+                            reload: reload,
+                            isFetching: $isFetching,
+                            showHeadline: $showHeadline,
+                            sortKey: $sortKey,
+                        )
+                    }
                 }
+                .padding(.horizontal)
             }
-            .padding(.bottom, 2)
+
+            Divider()
 
             if !passion {
                 // TODO: vim-like j/k navigation
@@ -195,9 +199,11 @@ struct HackerMenu: App {
                 }
             } else {
                 Image(.graphicDesignIsMyPassion)
+                    .resizable()
             }
         }
-        .padding(.vertical)
+        .padding(.top, 8)
+        .padding(.bottom)
         .frame(minWidth: 500, minHeight: 400)
         .allowsWindowActivationEvents()
         .allowsTightening(true)

@@ -29,7 +29,7 @@ struct Actions: View {
             Spacer()
 
             Toggle(isHoverRow ? "ℏ" : "·", isOn: $showHeadline)
-                .fontWeight(.thin)
+                .fontWeight(isHoverRow ? .thin : .regular)
                 .keyboardShortcut("h", modifiers: [])
                 .help("􀂢 Headline")
                 .toggleStyle(.button)
@@ -39,8 +39,8 @@ struct Actions: View {
                 .clipped(antialiased: true)
                 .focusable(false)
                 .foregroundStyle(showHeadline ? .accent.mix(with: .primary, by: 0.5) : .secondary)
-                .shadow(color: showHeadline ? .accent : .secondary, radius: isHoverRow ? 5 : 0)
-                .blur(radius: isHoverRow ? 0 : showHeadline ? 0.5 : 2)
+                .shadow(color: showHeadline ? .accent.mix(with: .primary, by: 0.5) : .secondary, radius: 5)
+                .blur(radius: isHoverRow ? 0 : showHeadline ? 1 : 2)
                 .animation(.default, value: showHeadline)
 
             Spacer()
@@ -67,7 +67,6 @@ struct Actions: View {
             .opacity(isHoverRow || sortKey != .original ? 1 : 0)
             .animation(.default, value: sortKey)
         }
-        .padding(.horizontal)
         .padding(.leading)
         .padding(.trailing, 12)
         .controlSize(.small)
