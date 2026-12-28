@@ -21,6 +21,8 @@ struct PostsListing: View {
                 timestamp: PostsListing.dateTimeFormatter.localizedString(for: postTime, relativeTo: .now),
                 openConfig: PostsListing.openConfig,
             )
+
+            Spacer()
         }
     }
 }
@@ -70,8 +72,6 @@ struct PostRow: View {
                 isActive: $isActiveHnLink,
             )
             .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
-
-            Spacer()
         }
         .padding(.horizontal)
         .padding(.horizontal)
