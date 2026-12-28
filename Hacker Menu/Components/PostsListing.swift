@@ -43,39 +43,82 @@ struct PostRow: View {
         let extURL: URL? = if let url = post.url, let extURL = URL(string: url) { extURL } else { nil }
         let hnURL = URL(string: "https://news.ycombinator.com/item?id=\(post.id)")!
 
-        VStack(alignment: .leading) {
-            let title = post.title ?? "⸻"
+        Group {
+            VStack(alignment: .leading) {
+                let title = post.title ?? "⸻"
 
-            if let extURL {
-                ExternalLink(
-                    title: title,
-                    link: extURL,
+                if let extURL {
+                    ExternalLink(
+                        title: title,
+                        link: extURL,
+                        openConfig: openConfig,
+                        isHighlighted: $isHoverRow,
+                        isActive: $isActiveExternalLink,
+                    )
+                    .foregroundStyle(.primary)
+                    .opacity(isHoverRow ? 1.0 : 0.75)
+                } else {
+                    Text(title)
+                        .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .shadow(color: .accent, radius: isHoverRow ? 5 : 0)
+                }
+
+                PostInfo(
+                    post: post,
+                    hnURL: hnURL,
+                    timestamp: timestamp,
                     openConfig: openConfig,
-                    isHighlighted: $isHoverRow,
-                    isActive: $isActiveExternalLink,
+                    isActive: $isActiveHnLink,
                 )
-                .foregroundStyle(.primary)
-                .opacity(isHoverRow ? 1.0 : 0.75)
-            } else {
-                Text(title)
-                    .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .shadow(color: .accent, radius: isHoverRow ? 5 : 0)
+                .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
             }
+            .padding(.horizontal)
+            .contentShape(.rect)
+            .popover(isPresented: $showTipRow, arrowEdge: .leading) {
+                VStack(alignment: .leading) {
+                    if let title = post.title {
+                        Text(title)
+                            .font(.headline)
+                            .fontDesign(.serif)
+                            .shadow(color: .primary, radius: 0)
 
-            PostInfo(
-                post: post,
-                hnURL: hnURL,
-                timestamp: timestamp,
-                openConfig: openConfig,
-                isActive: $isActiveHnLink,
-            )
-            .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
+                        Divider()
+                    }
+
+                    HStack {
+                        Text(post.type)
+
+                        Divider()
+
+                        Text("\(postTime)")
+                    }
+                    .font(.footnote.smallCaps())
+
+                    if let extURL {
+                        Divider()
+
+                        let split = partition(
+                            extURL
+                                .standardized
+                                .absoluteString
+                                .trimmingPrefix(/https?:\/\/(?:www\.)?/)
+                                .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+                        )
+                        Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
+                            .fontDesign(.monospaced)
+                            .font(.subheadline)
+                            .shadow(color: .accent, radius: 0)
+                    }
+                }
+                .frame(maxWidth: 350, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .fontWidth(.standard)
+                .padding()
+            }
         }
         .padding(.horizontal)
-        .padding(.horizontal)
-        .contentShape(.rect)
         .animation(.default, value: isHoverRow)
         .onHover { hovering in
             isHoverRow = hovering
@@ -113,47 +156,6 @@ struct PostRow: View {
             NSWorkspace.shared.open(hnURL, configuration: openConfig)
 
             isActiveHnLink = true
-        }
-        .popover(isPresented: $showTipRow, arrowEdge: .leading) {
-            VStack(alignment: .leading) {
-                if let title = post.title {
-                    Text(title)
-                        .font(.headline)
-                        .fontDesign(.serif)
-                        .shadow(color: .primary, radius: 0)
-
-                    Divider()
-                }
-
-                HStack {
-                    Text(post.type)
-
-                    Divider()
-
-                    Text("\(postTime)")
-                }
-                .font(.footnote.smallCaps())
-
-                if let extURL {
-                    Divider()
-
-                    let split = partition(
-                        extURL
-                            .standardized
-                            .absoluteString
-                            .trimmingPrefix(/https?:\/\/(?:www\.)?/)
-                            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-                    )
-                    Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
-                        .fontDesign(.monospaced)
-                        .font(.subheadline)
-                        .shadow(color: .accent, radius: 0)
-                }
-            }
-            .frame(maxWidth: 350, alignment: .leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .fontWidth(.standard)
-            .padding()
         }
     }
 }
