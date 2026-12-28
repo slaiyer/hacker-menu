@@ -75,11 +75,11 @@ struct PostRow: View {
             .padding(.horizontal)
             .padding(.vertical, 4)
             .contentShape(.rect)
-            .background(
+            .background {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(isHoverRow && !showTipRow ? .accent.mix(with: .primary, by: 0.9).opacity(0.1) : .clear)
                     .blur(radius: isHoverRow && !showTipRow ? 0.5 : 0)
-            )
+            }
             .popover(isPresented: $showTipRow, arrowEdge: .leading) {
                 VStack(alignment: .leading) {
                     if let title = post.title {
