@@ -29,7 +29,7 @@ struct Actions: View {
             Spacer()
 
             Toggle(isHoverRow ? "ℏ" : "·", isOn: $showHeadline)
-                .fontWeight(isHoverRow ? .thin : .regular)
+                .fontWeight(isHoverRow ? .thin : .black)
                 .keyboardShortcut("h", modifiers: [])
                 .help("􀂢 Headline")
                 .toggleStyle(.button)
