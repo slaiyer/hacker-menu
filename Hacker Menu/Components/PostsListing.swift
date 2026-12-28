@@ -21,10 +21,6 @@ struct PostsListing: View {
                 timestamp: PostsListing.dateTimeFormatter.localizedString(for: postTime, relativeTo: .now),
                 openConfig: PostsListing.openConfig,
             )
-
-            Divider()
-                .padding(.vertical, 4)
-                .padding(.horizontal)
         }
     }
 }
@@ -77,7 +73,12 @@ struct PostRow: View {
                 .foregroundStyle(isHoverRow ? .accent.mix(with: .primary, by: 0.5) : .secondary)
             }
             .padding(.horizontal)
+            .padding(.vertical, 4)
             .contentShape(.rect)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isHoverRow && !showTipRow ? .accent.mix(with: .primary, by: 0.9).opacity(0.1) : .clear)
+            )
             .popover(isPresented: $showTipRow, arrowEdge: .leading) {
                 VStack(alignment: .leading) {
                     if let title = post.title {
