@@ -128,7 +128,7 @@ struct HackerMenu: App {
             }
 
             Divider()
-                .opacity(0.5)
+                .opacity(0.8)
 
             if !passion {
                 // TODO: vim-like j/k navigation
