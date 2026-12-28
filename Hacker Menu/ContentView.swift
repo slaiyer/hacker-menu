@@ -197,7 +197,7 @@ struct HackerMenu: App {
                 Image(.graphicDesignIsMyPassion)
             }
         }
-        .padding()
+        .padding(.vertical)
         .frame(minWidth: 500, minHeight: 400)
         .allowsWindowActivationEvents()
         .allowsTightening(true)

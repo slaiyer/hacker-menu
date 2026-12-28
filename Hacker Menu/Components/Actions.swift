@@ -67,6 +67,7 @@ struct Actions: View {
             .opacity(isHoverRow || sortKey != .original ? 1 : 0)
             .animation(.default, value: sortKey)
         }
+        .padding(.horizontal)
         .padding(.leading)
         .padding(.trailing, 12)
         .controlSize(.small)

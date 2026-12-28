@@ -74,6 +74,7 @@ struct PostRow: View {
             Spacer()
         }
         .padding(.horizontal)
+        .padding(.horizontal)
         .contentShape(.rect)
         .animation(.default, value: isHoverRow)
         .onHover { hovering in
