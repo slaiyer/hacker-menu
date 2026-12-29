@@ -77,7 +77,7 @@ struct PostRow: View {
             .contentShape(.rect)
             .background {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isHoverRow && !showTipRow ? .accent.mix(with: .primary, by: 0.5).opacity(0.1) : .clear)
+                    .fill(isHoverRow && !showTipRow ? .accent.opacity(0.1) : .clear)
                     .blur(radius: isHoverRow && !showTipRow ? 0.5 : 0)
             }
             .popover(isPresented: $showTipRow, arrowEdge: .leading) {
