@@ -77,7 +77,7 @@ struct PostRow: View {
             .contentShape(.rect)
             .background {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isHoverRow && !showTipRow ? .accent.mix(with: .primary, by: 0.9).opacity(0.1) : .clear)
+                    .fill(isHoverRow && !showTipRow ? .accent.mix(with: .primary, by: 0.5).opacity(0.1) : .clear)
                     .blur(radius: isHoverRow && !showTipRow ? 0.5 : 0)
             }
             .popover(isPresented: $showTipRow, arrowEdge: .leading) {
@@ -86,7 +86,6 @@ struct PostRow: View {
                         Text(title)
                             .font(.headline)
                             .fontDesign(.serif)
-                            .shadow(color: .primary, radius: 0)
 
                         Divider()
                     }
@@ -113,7 +112,6 @@ struct PostRow: View {
                         Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
                             .fontDesign(.monospaced)
                             .font(.subheadline)
-                            .shadow(color: .accent, radius: 0)
                     }
                 }
                 .frame(maxWidth: 350, alignment: .leading)

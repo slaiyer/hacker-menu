@@ -38,7 +38,7 @@ struct Actions: View {
                 .clipShape(.capsule)
                 .clipped(antialiased: true)
                 .focusable(false)
-                .foregroundStyle(showHeadline ? .accent : .secondary)
+                .foregroundStyle(showHeadline ? .accent.mix(with: .primary, by: 0.5) : .secondary)
                 .shadow(color: showHeadline ? .accent : .secondary, radius: 5)
                 .blur(radius: isHoverRow ? 0 : showHeadline ? 1 : 2)
                 .animation(.default, value: showHeadline)
@@ -70,9 +70,8 @@ struct Actions: View {
         .padding(.leading)
         .padding(.trailing, 12)
         .controlSize(.small)
-        .tint(.accent)
+        .tint(.accent.mix(with: .primary, by: 0.5))
         .onHover { hovering in isHoverRow = hovering }
-        .shadow(color: .primary, radius: 0)
         .animation(.default, value: isHoverRow)
     }
 }
