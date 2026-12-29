@@ -128,32 +128,32 @@ struct HackerMenu: App {
             }
 
             Divider()
-                .opacity(0.8)
+                .padding(.horizontal)
 
             if !passion {
                 // TODO: vim-like j/k navigation
                 ScrollViewReader { proxy in
                     ScrollView {
                         if !filteredPosts.isEmpty {
-                            LazyVStack(spacing: 0) {
-                                EmptyView()
-                                    .id(topID)
-
-                                PostsListing(
-                                    posts: filteredPosts,
-                                )
-                                .animation(.default, value: filteredPosts)
-
-                                EmptyView()
-                                    .id(bottomID)
-                            }
-                            .onReceive(HackerMenu.viewModel.scrollRequest) { _ in
-                                withAnimation {
-                                    proxy.scrollTo(topID)
-                                }
-                            }
-
                             ZStack {
+                                LazyVStack(spacing: 0) {
+                                    EmptyView()
+                                        .id(topID)
+
+                                    PostsListing(
+                                        posts: filteredPosts,
+                                    )
+                                    .animation(.default, value: filteredPosts)
+
+                                    EmptyView()
+                                        .id(bottomID)
+                                }
+                                .onReceive(HackerMenu.viewModel.scrollRequest) { _ in
+                                    withAnimation {
+                                        proxy.scrollTo(topID)
+                                    }
+                                }
+
                                 HStack {
                                     Button("􀅀") {
                                         withAnimation {
@@ -174,13 +174,6 @@ struct HackerMenu: App {
                                     .controlSize(.small)
                                 }
                                 .hidden()
-
-                                Text("·")
-                                    .font(.headline)
-                                    .fontWeight(.black)
-                                    .foregroundStyle(.accent.mix(with: .primary, by: 0.5))
-                                    .shadow(color: .accent.mix(with: .primary, by: 0.5), radius: 5)
-                                    .blur(radius: 1)
                             }
                         } else {
                             ZStack {
