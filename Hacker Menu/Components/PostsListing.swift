@@ -86,6 +86,7 @@ struct PostRow: View {
                         Text(title)
                             .font(.headline)
                             .fontDesign(.serif)
+                            .shadow(color: .accent, radius: 5)
 
                         Divider()
                     }
@@ -112,6 +113,7 @@ struct PostRow: View {
                         Text("􀉣 **\(split.domain)**\(split.path.isEmpty ? "" : "/" + split.path)")
                             .fontDesign(.monospaced)
                             .font(.subheadline)
+                            .shadow(color: .accent, radius: 2)
                     }
                 }
                 .frame(maxWidth: 350, alignment: .leading)
@@ -211,7 +213,6 @@ struct PostInfo: View {
         .fontWeight(.thin)
         .underline(isHover || isActive)
         .shadow(color: isHover || isActive ? .accent : .clear, radius: isHover || isActive ? 5 : 0)
-        .animation(.default, value: isHover || isActive)
     }
 
     private func abbreviateNumber(_ number: Int?) -> String {
