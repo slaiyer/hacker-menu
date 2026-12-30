@@ -135,9 +135,60 @@ struct PostRow: View {
         }
         .onLongPressGesture(
             minimumDuration: 0.3,
-            perform: { showTipRow = true },
+            perform: {
+                isActiveExternalLink = false
+                isActiveHnLink = false
+
+                showTipRow = true
+            },
         )
+        .onTapGesture {
+            isActiveExternalLink = false
+            isActiveHnLink = false
+
+            let flags = NSEvent.modifierFlags
+
+            let cmd = flags.contains(.command)
+            let opt = flags.contains(.option)
+
+            switch (cmd, opt) {
+                case (true, false):
+                    if let extURL {
+                        NSWorkspace.shared.open(extURL, configuration: openConfig)
+
+                        isActiveExternalLink = true
+                        isActiveHnLink = false
+                    } else {
+                        NSWorkspace.shared.open(hnURL, configuration: openConfig)
+
+                        isActiveExternalLink = false
+                        isActiveHnLink = true
+                    }
+
+                case (false, true):
+                    NSWorkspace.shared.open(hnURL, configuration: openConfig)
+
+                    isActiveHnLink = true
+
+                case (true, true):
+                    if let extURL {
+                        NSWorkspace.shared.open(extURL, configuration: openConfig)
+
+                        isActiveExternalLink = true
+                    }
+
+                    NSWorkspace.shared.open(hnURL, configuration: openConfig)
+
+                    isActiveHnLink = true
+
+                default:
+                    break
+            }
+        }
         .onTapGesture(count: 2) {
+            isActiveExternalLink = false
+            isActiveHnLink = false
+
             if let extURL {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
 
@@ -151,6 +202,9 @@ struct PostRow: View {
             }
         }
         .onTapGesture(count: 3) {
+            isActiveExternalLink = false
+            isActiveHnLink = false
+
             if let extURL {
                 NSWorkspace.shared.open(extURL, configuration: openConfig)
 
