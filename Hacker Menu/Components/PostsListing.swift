@@ -265,7 +265,7 @@ struct PostInfo: View {
             .onHover { hovering in isHover = hovering}
         }
         .fontWeight(.thin)
-        .underline(isHover || isActive)
+        .underline(isHover || isActive, color: .accent)
         .shadow(color: isHover || isActive ? .accent : .clear, radius: isHover || isActive ? 5 : 0)
     }
 
