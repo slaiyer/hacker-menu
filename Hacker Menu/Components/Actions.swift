@@ -39,7 +39,7 @@ struct Actions: View {
                 .clipped(antialiased: true)
                 .focusable(false)
                 .foregroundStyle(showHeadline ? .accent.mix(with: .primary, by: 0.5) : .secondary)
-                .shadow(color: showHeadline ? .accent : .secondary, radius: 5)
+                .shadow(color: showHeadline ? .accent.mix(with: .primary, by: 0.5) : .secondary, radius: 5)
                 .blur(radius: isHoverRow ? 0 : showHeadline ? 1 : 2)
                 .animation(.default, value: showHeadline)
 
