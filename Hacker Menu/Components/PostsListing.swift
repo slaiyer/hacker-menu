@@ -99,6 +99,7 @@ struct PostRow: View {
                         Text("\(postTime)")
                     }
                     .font(.footnote.smallCaps())
+                            .shadow(color: .accent, radius: 0)
 
                     if let extURL {
                         Divider()
